@@ -1,4 +1,4 @@
-# WandarLust – Planning for You
+# WandarYatra – Planning for You
 > **“Planning for You, Memories for Life.”**
 
 A full-featured, professional, responsive travel booking platform modeled after industry leaders like MakeMyTrip. Built for seamless booking of **Flights, Luxury Hotels, Holiday Packages, IRCTC Trains, Intercity Buses, and Cabs** with a modern UI, authenticated customer portal, and an Admin Management Dashboard.
