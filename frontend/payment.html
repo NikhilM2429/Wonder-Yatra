@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment & Confirmation - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .payment-pane { display: none; }
+    .payment-pane.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Stepper Progress Header -->
+  <div class="bg-white border-bottom py-3">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="checkout-stepper mb-0">
+            <div class="checkout-step completed">
+              <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+              <small class="fw-semibold">1. Select</small>
+            </div>
+            <div class="checkout-step completed">
+              <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+              <small class="fw-semibold">2. Traveler Info</small>
+            </div>
+            <div class="checkout-step active">
+              <div class="step-circle">3</div>
+              <small class="fw-bold text-coral">3. Payment</small>
+            </div>
+            <div class="checkout-step">
+              <div class="step-circle">4</div>
+              <small class="text-muted">4. Confirmation</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Payment View Container -->
+  <main class="py-5">
+    <div class="container">
+      <!-- Checkout Interactive Interface -->
+      <div id="checkoutContainer">
+        <div class="row g-4">
+          <!-- Left: Payment Options Tabs -->
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+              <h4 class="fw-bold text-dark mb-1">Select Payment Method</h4>
+              <p class="text-muted small mb-4">Choose your preferred safe & encrypted payment method.</p>
+
+              <div class="row g-3">
+                <!-- Method Selection Nav -->
+                <div class="col-md-4">
+                  <div class="payment-nav-list">
+                    <button class="payment-tab-btn active" data-method="UPI">
+                      <i class="fa-solid fa-mobile-screen-button text-primary"></i>
+                      <span>UPI & QR Code</span>
+                    </button>
+                    <button class="payment-tab-btn" data-method="CARD">
+                      <i class="fa-regular fa-credit-card text-success"></i>
+                      <span>Credit / Debit Card</span>
+                    </button>
+                    <button class="payment-tab-btn" data-method="NETBANKING">
+                      <i class="fa-solid fa-building-columns text-warning"></i>
+                      <span>Net Banking</span>
+                    </button>
+                    <button class="payment-tab-btn" data-method="COD">
+                      <i class="fa-solid fa-hand-holding-dollar text-danger"></i>
+                      <span>Pay at Check-in</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Method Input Panes -->
+                <div class="col-md-8">
+                  <!-- 1. UPI PANE -->
+                  <div class="payment-pane active" id="pane-UPI">
+                    <div class="p-3 border rounded-3 bg-light mb-3 text-center">
+                      <h6 class="fw-bold text-dark mb-2">Scan QR with Any UPI App</h6>
+                      <div class="qr-code-box mb-2">
+                        <!-- Simulated QR Code SVG -->
+                        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="100" height="100" fill="white"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M10 10H40V40H10V10ZM15 15H35V35H15V15ZM20 20H30V30H20V20ZM60 10H90V40H60V10ZM65 15H85V35H65V15ZM70 20H80V30H70V20ZM10 60H40V90H10V60ZM15 65H35V85H15V65ZM20 70H30V80H20V70ZM60 60H70V70H60V60ZM75 60H85V70H75V60ZM85 75H90V90H75V85H85V75ZM60 75H70V90H60V75Z" fill="#0c2340"/>
+                        </svg>
+                        <small class="text-muted d-block mt-2">GPay • PhonePe • Paytm • BHIM</small>
+                      </div>
+                    </div>
+
+                    <div class="text-center my-2 text-muted small">── OR ENTER UPI VIRTUAL ID ──</div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold text-muted">UPI ID / VPA</label>
+                      <input type="text" class="form-control" id="upiIdInput" placeholder="username@okaxis / mobile@upi" value="traveler@oksbi">
+                    </div>
+                  </div>
+
+                  <!-- 2. CARD PANE -->
+                  <div class="payment-pane" id="pane-CARD">
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold text-muted">CARD NUMBER</label>
+                      <div class="input-group">
+                        <input type="text" class="form-control" id="cardNumberInput" placeholder="4111 2222 3333 4444" maxlength="19">
+                        <span class="input-group-text bg-white"><i class="fa-brands fa-cc-visa text-primary fs-5"></i></span>
+                      </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                      <div class="col-6">
+                        <label class="form-label small fw-semibold text-muted">EXPIRY (MM/YY)</label>
+                        <input type="text" class="form-control" id="cardExpiryInput" placeholder="12/28" maxlength="5">
+                      </div>
+                      <div class="col-6">
+                        <label class="form-label small fw-semibold text-muted">CVV</label>
+                        <input type="password" class="form-control" id="cardCvvInput" placeholder="•••" maxlength="4">
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold text-muted">CARDHOLDER NAME</label>
+                      <input type="text" class="form-control" id="cardHolderInput" placeholder="Name as displayed on card">
+                    </div>
+                  </div>
+
+                  <!-- 3. NET BANKING PANE -->
+                  <div class="payment-pane" id="pane-NETBANKING">
+                    <label class="form-label small fw-semibold text-muted mb-2">POPULAR BANKS</label>
+                    <div class="row g-2 mb-3">
+                      <div class="col-4">
+                        <div class="border rounded-3 p-2 text-center bg-light">
+                          <i class="fa-solid fa-building-columns text-primary d-block mb-1"></i>
+                          <small class="fw-semibold text-dark">HDFC Bank</small>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="border rounded-3 p-2 text-center bg-light">
+                          <i class="fa-solid fa-building-columns text-danger d-block mb-1"></i>
+                          <small class="fw-semibold text-dark">ICICI Bank</small>
+                        </div>
+                      </div>
+                      <div class="col-4">
+                        <div class="border rounded-3 p-2 text-center bg-light">
+                          <i class="fa-solid fa-building-columns text-primary d-block mb-1"></i>
+                          <small class="fw-semibold text-dark">SBI Bank</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold text-muted">OTHER BANKS</label>
+                      <select class="form-select">
+                        <option selected>Axis Bank</option>
+                        <option>Kotak Mahindra Bank</option>
+                        <option>Punjab National Bank</option>
+                        <option>Bank of Baroda</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- 4. COD / PAY AT PROPERTY PANE -->
+                  <div class="payment-pane" id="pane-COD">
+                    <div class="p-3 bg-light rounded-3 text-center border">
+                      <i class="fa-solid fa-wallet text-success fs-1 mb-2"></i>
+                      <h6 class="fw-bold text-dark">Pay Directly at Check-In / Boarding</h6>
+                      <p class="text-muted small mb-0">No advance payment deducted now. Pay via Cash, Card or UPI upon arrival at the counter.</p>
+                    </div>
+                  </div>
+
+                  <!-- Pay Now Action Button -->
+                  <div class="mt-4">
+                    <button type="button" class="btn btn-primary w-100 rounded-pill py-3 fw-bold fs-6 shadow-sm" id="btnPayNow">
+                      <span id="payBtnText">Pay Now & Confirm Booking</span>
+                    </button>
+                    <div class="text-center mt-2 small text-muted">
+                      <i class="fa-solid fa-shield-halved text-success me-1"></i> Demo Payment Gateway • No Real Money Debited
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary Sidebar -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4" id="paymentSummaryBox">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Screen Container (Hidden until Payment completes) -->
+      <div id="confirmationContainer" class="d-none">
+        <!-- Rendered via renderBookingSuccess() in payment.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Payment Processing Spinner Modal -->
+  <div class="modal fade" id="paymentProcessingModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 text-center p-4">
+        <div class="modal-body">
+          <div class="spinner-border text-primary mb-3" style="width: 3.5rem; height: 3.5rem;" role="status">
+            <span class="visually-hidden">Processing...</span>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">Verifying Payment</h5>
+          <p class="text-muted small mb-0">Communicating with the banking server & securing your seats/reservation...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link active" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link" href="trains.html"><i class="fa-solid fa-train"></i> Trains</a></li>
+            <li class="nav-item"><a class="nav-link" href="buses.html"><i class="fa-solid fa-bus"></i> Buses</a></li>
+            <li class="nav-item"><a class="nav-link" href="cabs.html"><i class="fa-solid fa-taxi"></i> Cabs</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hotel Details Main -->
+  <main class="py-4">
+    <div class="container">
+      <!-- Breadcrumb navigation -->
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="hotels.html">Hotels</a></li>
+          <li class="breadcrumb-item active text-dark fw-semibold" id="hotelBreadcrumb">The Grand Azure Resort</li>
+        </ol>
+      </nav>
+
+      <!-- Hotel Title & Meta Header -->
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge bg-success"><i class="fa-solid fa-star me-1"></i> <span id="hotelRating">4.8</span></span>
+            <span class="text-muted small">(384 Verified Guest Reviews)</span>
+            <span class="badge bg-primary-subtle text-primary">Luxury Certified</span>
+          </div>
+          <h2 class="fw-bold text-dark mb-1" id="hotelName">The Grand Azure Resort & Spa</h2>
+          <p class="text-muted mb-0"><i class="fa-solid fa-location-dot text-danger me-1"></i> <span id="hotelLocation">Calangute, North Goa, India</span></p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-danger rounded-pill px-3" id="hotelWishlistBtn" onclick="toggleCurrentHotelWishlist()">
+            <i class="fa-regular fa-heart me-1"></i> Save to Wishlist
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Gallery -->
+      <div class="row g-2 mb-4">
+        <div class="col-lg-8">
+          <img src="" id="mainGalleryImg" class="gallery-main-img shadow-sm" alt="Hotel View">
+        </div>
+        <div class="col-lg-4">
+          <div class="row g-2" id="galleryThumbsRow">
+            <!-- Thumbs injected via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Layout: Details & Sticky Booking Widget -->
+      <div class="row g-4">
+        <!-- Left: Overview, Amenities, Room Types, Reviews -->
+        <div class="col-lg-8">
+          <!-- Overview Card -->
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h4 class="fw-bold text-dark mb-3">About this Property</h4>
+            <p class="text-muted mb-4" id="hotelDescription">
+              Nestled along the golden sands of Calangute, The Grand Azure offers luxury suites with sea views, an infinity pool, and world-class Goan-Portuguese cuisine.
+            </p>
+
+            <h5 class="fw-bold text-dark mb-3">Popular Amenities & Facilities</h5>
+            <div class="row g-3" id="facilitiesGrid">
+              <!-- Amenities pills -->
+            </div>
+          </div>
+
+          <!-- Room Options -->
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h4 class="fw-bold text-dark mb-3">Available Room Options</h4>
+            <div id="roomOptionsList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Verified Guest Reviews -->
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h4 class="fw-bold text-dark mb-0">Guest Reviews & Ratings</h4>
+              <button class="btn btn-sm btn-outline-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addReviewModal">
+                <i class="fa-solid fa-pen me-1"></i> Write a Review
+              </button>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4 text-center p-3 bg-light rounded-3">
+                <div class="fs-1 fw-extrabold text-success mb-0" id="summaryScore">4.8</div>
+                <div class="text-warning mb-1">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <small class="text-muted">Based on 384 ratings</small>
+              </div>
+              <div class="col-md-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <small style="width: 70px;">Cleanliness</small>
+                  <div class="progress flex-grow-1" style="height: 8px;"><div class="progress-bar bg-success" style="width: 95%;"></div></div>
+                  <small class="fw-bold">4.9</small>
+                </div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <small style="width: 70px;">Location</small>
+                  <div class="progress flex-grow-1" style="height: 8px;"><div class="progress-bar bg-success" style="width: 92%;"></div></div>
+                  <small class="fw-bold">4.8</small>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <small style="width: 70px;">Staff & Food</small>
+                  <div class="progress flex-grow-1" style="height: 8px;"><div class="progress-bar bg-success" style="width: 90%;"></div></div>
+                  <small class="fw-bold">4.7</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sample reviews -->
+            <div class="border-top pt-3">
+              <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>Pooja Iyer</strong>
+                  <span class="badge bg-success small"><i class="fa-solid fa-star me-1"></i>5.0</span>
+                </div>
+                <p class="text-muted small mt-1 mb-0">"The private beach access and sunset infinity pool were unbelievable! The buffet breakfast spread was delicious."</p>
+              </div>
+              <hr>
+              <div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>Rohan Verma</strong>
+                  <span class="badge bg-success small"><i class="fa-solid fa-star me-1"></i>4.8</span>
+                </div>
+                <p class="text-muted small mt-1 mb-0">"Spotless rooms, hospitable staff, and prompt room service. Truly lives up to the WandarLust luxury tag!"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Sticky Booking Box -->
+        <div class="col-lg-4">
+          <div class="sticky-booking-card">
+            <div class="d-flex justify-content-between align-items-baseline mb-3">
+              <div>
+                <span class="text-muted small">Starting From</span>
+                <div class="fs-3 fw-extrabold text-coral" id="widgetPrice">₹4,999</div>
+              </div>
+              <span class="badge bg-success-subtle text-success">Breakfast Included</span>
+            </div>
+
+            <form id="hotelBookWidgetForm" onsubmit="handleWidgetBook(event)">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">CHECK-IN DATE</label>
+                <input type="date" class="form-control" id="widgetCheckin" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">CHECK-OUT DATE</label>
+                <input type="date" class="form-control" id="widgetCheckout" required>
+              </div>
+              <div class="row g-2 mb-4">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold text-muted">GUESTS</label>
+                  <select class="form-select" id="widgetGuests">
+                    <option value="1">1 Adult</option>
+                    <option value="2" selected>2 Adults</option>
+                    <option value="3">3 Adults</option>
+                    <option value="4">4 Adults</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold text-muted">ROOMS</label>
+                  <select class="form-select" id="widgetRooms">
+                    <option value="1" selected>1 Room</option>
+                    <option value="2">2 Rooms</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold fs-6 shadow-sm">
+                Proceed to Book <i class="fa-solid fa-arrow-right ms-2"></i>
+              </button>
+            </form>
+
+            <div class="mt-3 text-center small text-muted">
+              <i class="fa-solid fa-lock text-success me-1"></i> Instant confirmation. No booking fee.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Review Modal -->
+  <div class="modal fade" id="addReviewModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Write a Guest Review</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="handleReviewSubmit(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Your Name</label>
+              <input type="text" class="form-control" required placeholder="e.g. Ananya Sen">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Rating (1 to 5 Stars)</label>
+              <select class="form-select">
+                <option value="5">⭐⭐⭐⭐⭐ 5 Stars (Exceptional)</option>
+                <option value="4">⭐⭐⭐⭐ 4 Stars (Very Good)</option>
+                <option value="3">⭐⭐⭐ 3 Stars (Average)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Your Experience</label>
+              <textarea class="form-control" rows="3" required placeholder="What did you like the most about the hotel?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 rounded-pill fw-semibold">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let currentHotel = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = parseInt(urlParams.get('id')) || 1;
+
+      const res = await window.WandarLustAPI.request(`/hotels/${id}`);
+      currentHotel = res.data || MOCK_DATA.hotels[0];
+
+      renderHotelDetails(currentHotel);
+
+      // Default widget dates
+      const today = new Date();
+      const nextDay = new Date(today);
+      nextDay.setDate(today.getDate() + 2);
+      document.getElementById('widgetCheckin').value = today.toISOString().split('T')[0];
+      document.getElementById('widgetCheckout').value = nextDay.toISOString().split('T')[0];
+    });
+
+    function renderHotelDetails(h) {
+      document.getElementById('hotelBreadcrumb').innerText = h.name;
+      document.getElementById('hotelName').innerText = h.name;
+      document.getElementById('hotelLocation').innerText = h.location;
+      document.getElementById('hotelRating').innerText = h.rating;
+      document.getElementById('hotelDescription').innerText = h.description;
+      document.getElementById('widgetPrice').innerText = formatCurrency(h.price);
+
+      // Main image & thumbs
+      const imgs = h.images && h.images.length ? h.images : [h.image, h.image, h.image, h.image];
+      const mainImg = document.getElementById('mainGalleryImg');
+      mainImg.src = imgs[0];
+
+      const thumbsRow = document.getElementById('galleryThumbsRow');
+      thumbsRow.innerHTML = imgs.slice(0, 4).map(img => `
+        <div class="col-6">
+          <img src="${img}" class="gallery-thumb" onclick="document.getElementById('mainGalleryImg').src = '${img}'">
+        </div>
+      `).join('');
+
+      // Facilities
+      const facGrid = document.getElementById('facilitiesGrid');
+      facGrid.innerHTML = (h.facilities || []).map(f => `
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3">
+            <i class="fa-solid fa-circle-check text-success"></i>
+            <span class="small fw-semibold text-dark">${f}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Room options
+      const roomContainer = document.getElementById('roomOptionsList');
+      const rooms = h.roomTypes || [
+        { name: "Deluxe Pool View Room", price: h.price, capacity: "2 Adults", features: "King Bed, Balcony, Free Breakfast" },
+        { name: "Executive Suite", price: Math.round(h.price * 1.5), capacity: "2 Adults, 2 Kids", features: "Living Room, Jacuzzi, Breakfast & Dinner" }
+      ];
+
+      roomContainer.innerHTML = rooms.map(r => `
+        <div class="border rounded-3 p-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h5 class="fw-bold text-dark mb-1">${r.name}</h5>
+            <div class="small text-muted mb-1"><i class="fa-solid fa-user-group me-1"></i> ${r.capacity}</div>
+            <div class="small text-success fw-semibold"><i class="fa-solid fa-sparkles me-1"></i> ${r.features}</div>
+          </div>
+          <div class="text-md-end">
+            <div class="fs-4 fw-extrabold text-coral mb-1">${formatCurrency(r.price)}</div>
+            <a href="booking.html?type=Hotel&id=${h.id}&room=${encodeURIComponent(r.name)}&price=${r.price}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+              Select Room
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCurrentHotelWishlist() {
+      if (!currentHotel) return;
+      WishlistManager.toggle({
+        type: 'Hotel',
+        id: currentHotel.id,
+        name: currentHotel.name,
+        image: currentHotel.image,
+        price: currentHotel.price,
+        rating: currentHotel.rating,
+        location: currentHotel.location
+      });
+    }
+
+    function handleWidgetBook(e) {
+      e.preventDefault();
+      const checkin = document.getElementById('widgetCheckin').value;
+      const guests = document.getElementById('widgetGuests').value;
+      window.location.href = `booking.html?type=Hotel&id=${currentHotel.id}&date=${checkin}&guests=${guests}`;
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      showToast('Thank you! Your review has been submitted for verification.', 'success');
+      bootstrap.Modal.getInstance(document.getElementById('addReviewModal')).hide();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Trips - WandarYatra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .trips-filter-tab {
+      padding: 10px 24px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .trips-filter-tab:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+    .trips-filter-tab.active {
+      background: var(--primary-color);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(12, 35, 64, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link active" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- My Trips Header -->
+  <section class="listing-hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="badge bg-coral mb-2 px-3 py-1 text-uppercase fw-bold">Trip History & Bookings</span>
+          <h2 class="fw-bold mb-1">My Trips & Reservations</h2>
+          <p class="mb-0 text-white-50">Manage upcoming itineraries, download e-tickets, or initiate instant refunds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Trips Section -->
+  <main class="py-4">
+    <div class="container">
+      <!-- Filter Tabs Bar -->
+      <div class="bg-white p-2 rounded-pill border shadow-sm mb-4 d-inline-flex gap-2 flex-wrap">
+        <div class="trips-filter-tab active" data-status="ALL">All Trips</div>
+        <div class="trips-filter-tab" data-status="Confirmed">Upcoming Trips</div>
+        <div class="trips-filter-tab" data-status="Completed">Completed Trips</div>
+        <div class="trips-filter-tab" data-status="Cancelled">Cancelled Trips</div>
+      </div>
+
+      <!-- Trips List Container -->
+      <div id="tripsListContainer">
+        <!-- Rendered by js/trips.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- View Trip Details / Voucher Modal -->
+  <div class="modal fade" id="viewTripModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold">Booking Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="viewTripModalBody">
+          <!-- Injected via trips.js -->
+        </div>
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary rounded-pill px-4" onclick="window.print()">Print Voucher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Trip Confirmation Modal -->
+  <div class="modal fade" id="cancelTripModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i> Cancel Booking</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-dark">Are you sure you want to cancel this booking?</p>
+          <div class="p-3 bg-light rounded-3 mb-3 small text-muted">
+            <i class="fa-solid fa-circle-info text-primary me-1"></i> As per our cancellation policy, 100% refund will be credited to your original payment method within 2-3 business days.
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold text-muted">Reason for cancellation</label>
+            <select class="form-select form-select-sm">
+              <option>Change of travel plans</option>
+              <option>Found alternative travel dates</option>
+              <option>Personal emergency</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Keep Booking</button>
+          <button type="button" class="btn btn-danger rounded-pill px-4" onclick="confirmCancelTrip()">Confirm Cancellation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/trips.js"></script>
+</body>
+</html>

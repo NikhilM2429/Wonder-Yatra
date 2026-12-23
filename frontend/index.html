@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WandarLust - Planning for You, Memories for Life</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <!-- Brand Logo -->
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <!-- Mobile Toggler -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">
+                <i class="fa-solid fa-house"></i> Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="flights.html">
+                <i class="fa-solid fa-plane"></i> Flights
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="hotels.html">
+                <i class="fa-solid fa-hotel"></i> Hotels
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="packages.html">
+                <i class="fa-solid fa-umbrella-beach"></i> Holidays
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="trains.html">
+                <i class="fa-solid fa-train"></i> Trains
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="buses.html">
+                <i class="fa-solid fa-bus"></i> Buses
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="cabs.html">
+                <i class="fa-solid fa-taxi"></i> Cabs
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="my-trips.html">
+                <i class="fa-solid fa-suitcase-rolling"></i> My Trips
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="wishlist.html">
+                <i class="fa-solid fa-heart"></i> Wishlist
+              </a>
+            </li>
+          </ul>
+
+          <!-- User Session / Login & Register Area -->
+          <div id="navbarAuthArea">
+            <div class="auth-buttons-container">
+              <a href="login.html" class="btn-nav-login"><i class="fa-regular fa-user"></i> Login</a>
+              <a href="register.html" class="btn-nav-register"><i class="fa-solid fa-user-plus"></i> Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Image Slider Section -->
+  <section class="hero-slider-section" id="heroSlider">
+    <div class="hero-slider-container">
+      <!-- Slide 1: Mountains / Himalayas -->
+      <div class="slider-slide active" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-compass me-1"></i> Wander the Himalayas</span>
+          <h1 class="slider-title">Plan Your Perfect Journey</h1>
+          <p class="slider-subtitle">Planning for You, Memories for Life. Discover mountain peaks, tranquil valleys, and alpine adventures.</p>
+        </div>
+      </div>
+
+      <!-- Slide 2: Tropical Beaches -->
+      <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-sun me-1"></i> Coastal Serenity</span>
+          <h1 class="slider-title">Explore More. Travel Better.</h1>
+          <p class="slider-subtitle">Feel the golden sun in Goa, turquoise waves, and vibrant beach sunsets at handpicked resorts.</p>
+        </div>
+      </div>
+
+      <!-- Slide 3: Kashmir Paradise -->
+      <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-mountain me-1"></i> Heaven on Earth</span>
+          <h1 class="slider-title">Kashmir Valley & Dal Lake</h1>
+          <p class="slider-subtitle">Wake up on hand-carved houseboats and ride the world's highest gondola amidst pine snowscapes.</p>
+        </div>
+      </div>
+
+      <!-- Slide 4: Royal Rajasthan -->
+      <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-crown me-1"></i> Royal Heritage</span>
+          <h1 class="slider-title">Grand Palaces of Rajasthan</h1>
+          <p class="slider-subtitle">Relive royalty at historic forts, lake palaces, and colorful desert bazaars in Jaipur & Udaipur.</p>
+        </div>
+      </div>
+
+      <!-- Slide 5: Kerala Backwaters -->
+      <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-water me-1"></i> God's Own Country</span>
+          <h1 class="slider-title">Kerala Lush Backwaters</h1>
+          <p class="slider-subtitle">Cruise slow waters in luxury kettuvallams, surrounded by emerald paddy fields and tea gardens.</p>
+        </div>
+      </div>
+
+      <!-- Slide 6: International Destinations -->
+      <div class="slider-slide" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=80');">
+        <div class="slider-overlay"></div>
+        <div class="slider-content">
+          <span class="slider-badge"><i class="fa-solid fa-earth-americas me-1"></i> Global Getaways</span>
+          <h1 class="slider-title">Unforgettable International Escapes</h1>
+          <p class="slider-subtitle">From Dubai skylines to Bali tropical villas, book curated overseas flights and packages seamlessly.</p>
+        </div>
+      </div>
+
+      <!-- Slider Arrows -->
+      <button class="slider-btn prev" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="slider-btn next" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <!-- Slider Navigation Dots -->
+      <div class="slider-dots"></div>
+    </div>
+  </section>
+
+  <!-- Modern Booking Search Card (MakeMyTrip Style) -->
+  <section class="search-widget-section">
+    <div class="container">
+      <div class="search-card-container">
+        <!-- Search Nav Tabs -->
+        <div class="search-nav-tabs">
+          <div class="search-tab-item active" data-tab="flights">
+            <i class="fa-solid fa-plane"></i>
+            <span>Flights</span>
+          </div>
+          <div class="search-tab-item" data-tab="hotels">
+            <i class="fa-solid fa-hotel"></i>
+            <span>Hotels</span>
+          </div>
+          <div class="search-tab-item" data-tab="holidays">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <span>Holidays</span>
+          </div>
+          <div class="search-tab-item" data-tab="trains">
+            <i class="fa-solid fa-train"></i>
+            <span>Trains</span>
+          </div>
+          <div class="search-tab-item" data-tab="buses">
+            <i class="fa-solid fa-bus"></i>
+            <span>Buses</span>
+          </div>
+          <div class="search-tab-item" data-tab="cabs">
+            <i class="fa-solid fa-taxi"></i>
+            <span>Cabs</span>
+          </div>
+        </div>
+
+        <!-- Search Forms Body -->
+        <div class="search-form-body">
+          <!-- 1. FLIGHTS FORM -->
+          <div class="search-form-pane active" id="tab-flights">
+            <form onsubmit="handleFlightSearch(event)">
+              <div class="search-type-options">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="flightTripType" id="oneWay" value="oneway" checked>
+                  <label class="form-check-label" for="oneWay">One Way</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="flightTripType" id="roundTrip" value="roundtrip">
+                  <label class="form-check-label" for="roundTrip">Round Trip</label>
+                </div>
+              </div>
+
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-plane-departure"></i> From</label>
+                    <select class="search-input-control" name="fromCity" required>
+                      <option value="DEL" selected>New Delhi (DEL)</option>
+                      <option value="BOM">Mumbai (BOM)</option>
+                      <option value="BLR">Bengaluru (BLR)</option>
+                      <option value="GOI">Goa (GOI)</option>
+                      <option value="CCU">Kolkata (CCU)</option>
+                    </select>
+                    <div class="search-input-subtext">Indira Gandhi International Airport</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-plane-arrival"></i> To</label>
+                    <select class="search-input-control" name="toCity" required>
+                      <option value="GOI" selected>Goa (GOI)</option>
+                      <option value="BOM">Mumbai (BOM)</option>
+                      <option value="DEL">New Delhi (DEL)</option>
+                      <option value="SXR">Srinagar (SXR)</option>
+                      <option value="BLR">Bengaluru (BLR)</option>
+                    </select>
+                    <div class="search-input-subtext">Dabolim / Mopa Airport</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar"></i> Departure</label>
+                    <input type="date" class="search-input-control default-today-date" name="depDate" required>
+                    <div class="search-input-subtext">Travel Date</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-user-group"></i> Travellers & Class</label>
+                    <div class="d-flex gap-1">
+                      <select class="search-input-control" name="travelers" style="width: 45%;">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="3">3</option>
+                        <option value="4">4+</option>
+                      </select>
+                      <select class="search-input-control" name="cabinClass" style="width: 55%;">
+                        <option value="Economy" selected>Economy</option>
+                        <option value="Premium Economy">Prem Econ</option>
+                        <option value="Business">Business</option>
+                      </select>
+                    </div>
+                    <div class="search-input-subtext">Cabin Class</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-12">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Flights
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 2. HOTELS FORM -->
+          <div class="search-form-pane" id="tab-hotels">
+            <form onsubmit="handleHotelSearch(event)">
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-4 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-location-dot"></i> City / Destination</label>
+                    <select class="search-input-control" name="city" required>
+                      <option value="Goa" selected>Goa, India</option>
+                      <option value="Manali">Manali, Himachal Pradesh</option>
+                      <option value="Kashmir">Kashmir (Srinagar)</option>
+                      <option value="Jaipur">Jaipur, Rajasthan</option>
+                      <option value="Udaipur">Udaipur, Rajasthan</option>
+                      <option value="Kerala">Kerala (Munnar / Alleppey)</option>
+                      <option value="Mumbai">Mumbai, Maharashtra</option>
+                    </select>
+                    <div class="search-input-subtext">Popular leisure & business stays</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar-check"></i> Check-in</label>
+                    <input type="date" class="search-input-control default-today-date" name="checkin" required>
+                    <div class="search-input-subtext">Arrival Day</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar-xmark"></i> Check-out</label>
+                    <input type="date" class="search-input-control default-tomorrow-date" name="checkout" required>
+                    <div class="search-input-subtext">Departure Day</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-users"></i> Guests & Rooms</label>
+                    <div class="d-flex gap-1">
+                      <select class="search-input-control" name="guests" style="width: 50%;">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                      </select>
+                      <select class="search-input-control" name="rooms" style="width: 50%;">
+                        <option value="1" selected>1 Room</option>
+                        <option value="2">2 Rooms</option>
+                      </select>
+                    </div>
+                    <div class="search-input-subtext">Rooms & Occupancy</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Hotels
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3. HOLIDAYS FORM -->
+          <div class="search-form-pane" id="tab-holidays">
+            <form onsubmit="handleHolidaySearch(event)">
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-4 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-map-location-dot"></i> Destination</label>
+                    <select class="search-input-control" name="destination" required>
+                      <option value="Goa" selected>Goa - Beaches & Shacks</option>
+                      <option value="Manali">Manali - Snow & Adventure</option>
+                      <option value="Kashmir">Kashmir - Dal Lake & Gulmarg</option>
+                      <option value="Jaipur">Royal Rajasthan - Forts & Palaces</option>
+                      <option value="Kerala">Kerala - Backwaters & Tea Gardens</option>
+                    </select>
+                    <div class="search-input-subtext">Handcrafted tour itineraries</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar"></i> Travel Date</label>
+                    <input type="date" class="search-input-control default-today-date" name="travelDate" required>
+                    <div class="search-input-subtext">Start journey date</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-clock"></i> Duration</label>
+                    <select class="search-input-control" name="duration">
+                      <option value="any" selected>Any Duration</option>
+                      <option value="3-5">3 to 5 Days</option>
+                      <option value="6-8">6 to 8 Days</option>
+                      <option value="9+">9+ Days</option>
+                    </select>
+                    <div class="search-input-subtext">Flexible duration</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-user-group"></i> Travellers</label>
+                    <select class="search-input-control" name="travelers">
+                      <option value="2" selected>2 Travellers (Couple)</option>
+                      <option value="4">4 Travellers (Family)</option>
+                      <option value="1">Solo Explorer</option>
+                      <option value="6">Group (6+)</option>
+                    </select>
+                    <div class="search-input-subtext">Group size</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-12">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Packages
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 4. TRAINS FORM -->
+          <div class="search-form-pane" id="tab-trains">
+            <form onsubmit="handleTrainSearch(event)">
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-train"></i> From Station</label>
+                    <select class="search-input-control" name="fromStation" required>
+                      <option value="New Delhi (NDLS)" selected>New Delhi (NDLS)</option>
+                      <option value="Mumbai Central (MMCT)">Mumbai Central (MMCT)</option>
+                      <option value="Lucknow (LKO)">Lucknow (LKO)</option>
+                      <option value="Varanasi (BSB)">Varanasi (BSB)</option>
+                    </select>
+                    <div class="search-input-subtext">Boarding station</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-location-crosshairs"></i> To Station</label>
+                    <select class="search-input-control" name="toStation" required>
+                      <option value="Mumbai Central (MMCT)" selected>Mumbai Central (MMCT)</option>
+                      <option value="Lucknow (LKO)">Lucknow (LKO)</option>
+                      <option value="Varanasi (BSB)">Varanasi (BSB)</option>
+                      <option value="Jammu Tawi (JAT)">Jammu Tawi (JAT)</option>
+                    </select>
+                    <div class="search-input-subtext">Destination station</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar"></i> Journey Date</label>
+                    <input type="date" class="search-input-control default-today-date" name="journeyDate" required>
+                    <div class="search-input-subtext">Travel day</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-chair"></i> Class</label>
+                    <select class="search-input-control" name="trainClass">
+                      <option value="All" selected>All Classes</option>
+                      <option value="1A">AC First Class (1A)</option>
+                      <option value="2A">AC 2 Tier (2A)</option>
+                      <option value="3A">AC 3 Tier (3A)</option>
+                      <option value="CC">AC Chair Car (CC)</option>
+                      <option value="SL">Sleeper (SL)</option>
+                    </select>
+                    <div class="search-input-subtext">Seat category</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-12">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Trains
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 5. BUSES FORM -->
+          <div class="search-form-pane" id="tab-buses">
+            <form onsubmit="handleBusSearch(event)">
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-4 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-bus"></i> From</label>
+                    <input type="text" class="search-input-control" name="fromCity" value="Delhi" placeholder="Enter City" required>
+                    <div class="search-input-subtext">Boarding point</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-map-pin"></i> To</label>
+                    <input type="text" class="search-input-control" name="toCity" value="Manali" placeholder="Enter City" required>
+                    <div class="search-input-subtext">Drop point</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar"></i> Journey Date</label>
+                    <input type="date" class="search-input-control default-today-date" name="journeyDate" required>
+                    <div class="search-input-subtext">Day of travel</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Buses
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- 6. CABS FORM -->
+          <div class="search-form-pane" id="tab-cabs">
+            <form onsubmit="handleCabSearch(event)">
+              <div class="row g-2 align-items-stretch">
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-location-arrow"></i> Pickup Location</label>
+                    <input type="text" class="search-input-control" name="pickup" value="Delhi Airport (DEL)" placeholder="Pickup city / airport" required>
+                    <div class="search-input-subtext">Where to pick up</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-solid fa-location-dot"></i> Drop Location</label>
+                    <input type="text" class="search-input-control" name="drop" value="Jaipur City Center" placeholder="Drop location" required>
+                    <div class="search-input-subtext">Destination</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-calendar"></i> Date</label>
+                    <input type="date" class="search-input-control default-today-date" name="date" required>
+                    <div class="search-input-subtext">Pickup date</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                  <div class="search-input-group">
+                    <label class="search-input-label"><i class="fa-regular fa-clock"></i> Time</label>
+                    <input type="time" class="search-input-control" name="time" value="09:00" required>
+                    <div class="search-input-subtext">Pickup time</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                  <button type="submit" class="btn-search-main">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search Cabs
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 fw-semibold">Handpicked for You</span>
+          <h2 class="section-title mt-2 mb-1">Popular Destinations</h2>
+          <p class="text-muted mb-0">Trending tourist spots with unbeatable vibes and scenic beauty</p>
+        </div>
+        <a href="packages.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold d-none d-md-inline-flex align-items-center gap-2">
+          View All Destinations <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="popularDestinationsGrid">
+        <!-- Rendered dynamically from API/Mock via script below -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Holiday Packages Section -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="badge bg-success-subtle text-success text-uppercase px-3 py-2 fw-semibold">All-Inclusive Tours</span>
+          <h2 class="section-title mt-2 mb-1">Best Holiday Packages</h2>
+          <p class="text-muted mb-0">Curated itineraries including luxury hotels, transfers, sightseeing & meals</p>
+        </div>
+        <a href="packages.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold d-none d-md-inline-flex align-items-center gap-2">
+          Explore All Packages <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="bestHolidayPackagesGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Hotels Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="badge bg-warning-subtle text-dark text-uppercase px-3 py-2 fw-semibold">Luxury & Boutique Stays</span>
+          <h2 class="section-title mt-2 mb-1">Popular Hotels</h2>
+          <p class="text-muted mb-0">Handpicked retreats with exceptional reviews, top amenities and scenic views</p>
+        </div>
+        <a href="hotels.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold d-none d-md-inline-flex align-items-center gap-2">
+          Discover All Hotels <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="popularHotelsGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Exclusive Travel Offers Section -->
+  <section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-danger-subtle text-danger text-uppercase px-3 py-2 fw-semibold">Save Big on Journeys</span>
+        <h2 class="section-title mt-2 mb-1">Exclusive Travel Offers</h2>
+        <p class="text-muted">Apply verified coupon codes during checkout for instant fare discounts</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="offer-card">
+            <div class="offer-icon-box">
+              <i class="fa-solid fa-percent"></i>
+            </div>
+            <div class="offer-content">
+              <h5 class="offer-title">Flat 20% Off on Hotels</h5>
+              <p class="offer-desc">Save up to ₹2,000 on luxury resorts & suites.</p>
+              <div class="coupon-code-pill" onclick="copyCoupon('WANDAR20')" title="Click to copy">
+                <span>WANDAR20</span> <i class="fa-regular fa-copy"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="offer-card">
+            <div class="offer-icon-box" style="background: rgba(2, 132, 199, 0.1); color: var(--secondary-color);">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div class="offer-content">
+              <h5 class="offer-title">First Trip Special</h5>
+              <p class="offer-desc">Flat ₹500 discount for new WandarLust members.</p>
+              <div class="coupon-code-pill" onclick="copyCoupon('FIRST500')" title="Click to copy">
+                <span>FIRST500</span> <i class="fa-regular fa-copy"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="offer-card">
+            <div class="offer-icon-box" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+              <i class="fa-solid fa-plane-up"></i>
+            </div>
+            <div class="offer-content">
+              <h5 class="offer-title">Early Bird Holiday</h5>
+              <p class="offer-desc">Save up to ₹4,000 on family packages booked early.</p>
+              <div class="coupon-code-pill" onclick="copyCoupon('HOLIDAY15')" title="Click to copy">
+                <span>HOLIDAY15</span> <i class="fa-regular fa-copy"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="offer-card">
+            <div class="offer-icon-box" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="offer-content">
+              <h5 class="offer-title">Couple Getaways</h5>
+              <p class="offer-desc">Candlelight dinners & complimentary spa credits.</p>
+              <div class="coupon-code-pill" onclick="copyCoupon('COUPLEMAGIC')" title="Click to copy">
+                <span>COUPLEMAGIC</span> <i class="fa-regular fa-copy"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose WandarLust Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary-subtle text-primary text-uppercase px-3 py-2 fw-semibold">Why We Are Different</span>
+        <h2 class="section-title mt-2 mb-1">Why Choose WandarLust?</h2>
+        <p class="text-muted">Crafting memorable journeys with transparent pricing and 24/7 dedicated support</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h4 class="feature-title">Easy & Swift Booking</h4>
+            <p class="feature-desc">Search, compare, and reserve flights, hotels, packages, and cabs in less than 2 minutes with instant verification.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-tag"></i></div>
+            <h4 class="feature-title">Best Travel Deals</h4>
+            <p class="feature-desc">Direct hotel partnerships and airline negotiated fares give you the guaranteed lowest prices and coupon savings.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4 class="feature-title">100% Secure Booking</h4>
+            <p class="feature-desc">Bank-grade 256-bit SSL encryption, zero hidden charges, and hassle-free cancellation refunds directly to your account.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+            <h4 class="feature-title">Multiple Travel Options</h4>
+            <p class="feature-desc">One unified portal for flights, luxury hotels, holiday itineraries, trains, intercity buses, and rental cabs.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <h4 class="feature-title">24/7 Dedicated Support</h4>
+            <p class="feature-desc">Round-the-clock customer helpline and trip concierge to assist you before, during, and after your trip.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+            <h4 class="feature-title">Trusted Travel Platform</h4>
+            <p class="feature-desc">Over 50,000+ satisfied wanderers trust WandarLust for crafting memorable family vacations and romantic escapes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Brand Info -->
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand-logo footer-brand mb-3" href="index.html">
+            <div class="brand-icon-wrapper">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <div class="brand-text-container">
+              <span class="brand-name">Wandar<span>Yatra</span></span>
+              <span class="brand-tagline">Planning for You</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            “Planning for You, Memories for Life.” Your premier travel partner for flight reservations, resort stays, curated holiday packages, trains, buses, and cabs across India and overseas.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="social-icon-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Company Links -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> About Us</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Contact Us</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Careers</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Press Releases</a></li>
+            <li><a href="admin/index.html"><i class="fa-solid fa-shield-halved"></i> Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Links -->
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5 class="footer-heading">Services</h5>
+          <ul class="footer-links">
+            <li><a href="flights.html"><i class="fa-solid fa-angle-right"></i> Domestic Flights</a></li>
+            <li><a href="hotels.html"><i class="fa-solid fa-angle-right"></i> Luxury Hotels & Resorts</a></li>
+            <li><a href="packages.html"><i class="fa-solid fa-angle-right"></i> Holiday Packages</a></li>
+            <li><a href="trains.html"><i class="fa-solid fa-angle-right"></i> IRCTC Train Tickets</a></li>
+            <li><a href="buses.html"><i class="fa-solid fa-angle-right"></i> Intercity Bus Booking</a></li>
+            <li><a href="cabs.html"><i class="fa-solid fa-angle-right"></i> Outstation & City Cabs</a></li>
+          </ul>
+        </div>
+
+        <!-- Support Links -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-heading">Support</h5>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Help Center & FAQs</a></li>
+            <li><a href="my-trips.html"><i class="fa-solid fa-angle-right"></i> Cancellation Policy</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Terms & Conditions</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Privacy Policy</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> Security Information</a></li>
+          </ul>
+          <div class="mt-3 text-light small">
+            <i class="fa-solid fa-phone text-coral me-2"></i> Toll Free: 1800-WANDAR-LUST<br>
+            <i class="fa-solid fa-envelope text-coral me-2"></i> support@wandarlust.com
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 WandarYatra Technologies Inc. All Rights Reserved.</div>
+        <div class="d-flex gap-3">
+          <span>Designed with <i class="fa-solid fa-heart text-danger"></i> for wanderers</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Core Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/slider.js"></script>
+  <script src="js/search-tabs.js"></script>
+
+  <!-- Homepage Dynamic Populator Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Load Popular Destinations
+      const destGrid = document.getElementById('popularDestinationsGrid');
+      if (destGrid) {
+        const res = await window.WandarLustAPI.request('/destinations');
+        const destinations = res.data || MOCK_DATA.destinations;
+
+        destGrid.innerHTML = destinations.map(d => `
+          <div class="col-sm-6 col-lg-3">
+            <div class="destination-card" onclick="window.location.href='packages.html?destination=${encodeURIComponent(d.name)}'">
+              <img src="${d.image}" alt="${d.name}" loading="lazy">
+              <span class="destination-badge"><i class="fa-solid fa-star text-warning"></i> ${d.rating}</span>
+              <div class="destination-overlay">
+                <h3 class="destination-title">${d.name}</h3>
+                <p class="destination-desc">${d.tagline}</p>
+                <div class="destination-footer">
+                  <div class="destination-price">
+                    Starts at <strong>${formatCurrency(d.price)}</strong>
+                  </div>
+                  <span class="btn-explore">Explore <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Load Best Holiday Packages
+      const pkgGrid = document.getElementById('bestHolidayPackagesGrid');
+      if (pkgGrid) {
+        const res = await window.WandarLustAPI.request('/packages');
+        const packages = (res.data || MOCK_DATA.packages).slice(0, 3);
+
+        pkgGrid.innerHTML = packages.map(p => {
+          const isSaved = WishlistManager.isSaved('Package', p.id);
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="package-card">
+                <div class="package-img-wrap">
+                  <img src="${p.image}" alt="${p.title}" loading="lazy">
+                  <span class="package-duration-badge"><i class="fa-regular fa-clock me-1"></i> ${p.duration}</span>
+                  <button class="package-wishlist-btn ${isSaved ? 'active' : ''}" onclick="WishlistManager.toggle({ type: 'Package', id: ${p.id}, title: '${p.title}', image: '${p.image}', price: ${p.price}, rating: ${p.rating} }, event)">
+                    <i class="${isSaved ? 'fa-solid text-danger' : 'fa-regular'} fa-heart"></i>
+                  </button>
+                </div>
+                <div class="package-body">
+                  <div class="package-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <span>${p.rating}</span>
+                    <span class="text-muted fw-normal">(${p.reviewsCount} reviews)</span>
+                  </div>
+                  <h4 class="package-title">${p.title}</h4>
+                  <p class="package-desc">${p.description}</p>
+                  <div class="package-highlights">
+                    ${(p.highlights || []).slice(0, 3).map(h => `<span class="highlight-pill">${h}</span>`).join('')}
+                  </div>
+                  <div class="package-footer">
+                    <div class="package-price">
+                      <span class="label">Starting From</span>
+                      <span class="amount">${formatCurrency(p.price)}</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <a href="package-details.html?id=${p.id}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">View Details</a>
+                      <a href="booking.html?type=Package&id=${p.id}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Book Now</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Load Popular Hotels
+      const hotelGrid = document.getElementById('popularHotelsGrid');
+      if (hotelGrid) {
+        const res = await window.WandarLustAPI.request('/hotels');
+        const hotels = (res.data || MOCK_DATA.hotels).slice(0, 3);
+
+        hotelGrid.innerHTML = hotels.map(h => {
+          const isSaved = WishlistManager.isSaved('Hotel', h.id);
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="hotel-card">
+                <div class="hotel-img-wrap">
+                  <img src="${h.image}" alt="${h.name}" loading="lazy">
+                  <div class="hotel-rating-badge">
+                    <i class="fa-solid fa-star"></i> ${h.rating}
+                  </div>
+                  <button class="package-wishlist-btn ${isSaved ? 'active' : ''}" onclick="WishlistManager.toggle({ type: 'Hotel', id: ${h.id}, name: '${h.name}', image: '${h.image}', price: ${h.price}, rating: ${h.rating}, location: '${h.location}' }, event)">
+                    <i class="${isSaved ? 'fa-solid text-danger' : 'fa-regular'} fa-heart"></i>
+                  </button>
+                </div>
+                <div class="hotel-body">
+                  <div class="hotel-location">
+                    <i class="fa-solid fa-location-dot text-danger"></i> ${h.location}
+                  </div>
+                  <h4 class="hotel-name">${h.name}</h4>
+                  <div class="hotel-amenities">
+                    ${(h.facilities || []).slice(0, 3).map(f => `<span><i class="fa-solid fa-check text-success"></i> ${f}</span>`).join('')}
+                  </div>
+                  <div class="hotel-footer">
+                    <div class="hotel-price">
+                      ${formatCurrency(h.price)} <span>/ night</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                      <a href="hotel-details.html?id=${h.id}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">View Details</a>
+                      <a href="booking.html?type=Hotel&id=${h.id}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Book Now</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    });
+  </script>
+</body>
+</html>

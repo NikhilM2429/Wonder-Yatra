@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels & Resorts - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link active" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link" href="trains.html"><i class="fa-solid fa-train"></i> Trains</a></li>
+            <li class="nav-item"><a class="nav-link" href="buses.html"><i class="fa-solid fa-bus"></i> Buses</a></li>
+            <li class="nav-item"><a class="nav-link" href="cabs.html"><i class="fa-solid fa-taxi"></i> Cabs</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Listing Hero -->
+  <section class="listing-hero">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark mb-2 px-3 py-1 text-uppercase fw-bold">Verified Luxury Stays</span>
+          <h2 class="fw-bold mb-1">Book Premium Hotels & Beach Resorts</h2>
+          <p class="mb-0 text-white-50">Handpicked boutique havelis, 5-star mountain suites, and tranquil ocean villas.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <span class="text-white-50 small"><i class="fa-solid fa-check-double text-success me-1"></i> Free Cancellation available on select properties</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3">
+          <div class="filter-card">
+            <div class="filter-title">
+              <span>Filter Hotels</span>
+              <a href="javascript:void(0)" class="text-coral small fw-semibold" onclick="resetHotelFilters()">Reset</a>
+            </div>
+
+            <!-- City Filter -->
+            <div class="filter-group">
+              <label class="filter-group-label">Destination</label>
+              <select class="form-select form-select-sm" id="cityFilterSelect" onchange="filterHotels()">
+                <option value="ALL">All Destinations</option>
+                <option value="Goa">Goa</option>
+                <option value="Manali">Manali</option>
+                <option value="Udaipur">Udaipur</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Kerala">Kerala</option>
+              </select>
+            </div>
+
+            <!-- Star Rating Filter -->
+            <div class="filter-group">
+              <label class="filter-group-label">Rating</label>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-rating" type="checkbox" value="4.8" id="rate48" onchange="filterHotels()">
+                <label class="form-check-label" for="rate48">4.8+ Exceptional</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input filter-rating" type="checkbox" value="4.5" id="rate45" onchange="filterHotels()">
+                <label class="form-check-label" for="rate45">4.5+ Very Good</label>
+              </div>
+            </div>
+
+            <!-- Facilities Filter -->
+            <div class="filter-group">
+              <label class="filter-group-label">Facilities</label>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-facility" type="checkbox" value="Swimming Pool" id="facPool" onchange="filterHotels()">
+                <label class="form-check-label" for="facPool">Swimming Pool</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-facility" type="checkbox" value="Free High-Speed WiFi" id="facWifi" onchange="filterHotels()">
+                <label class="form-check-label" for="facWifi">Free WiFi</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-facility" type="checkbox" value="Spa & Wellness" id="facSpa" onchange="filterHotels()">
+                <label class="form-check-label" for="facSpa">Spa & Wellness</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input filter-facility" type="checkbox" value="Beach Access" id="facBeach" onchange="filterHotels()">
+                <label class="form-check-label" for="facBeach">Beach Access</label>
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-group">
+              <div class="d-flex justify-content-between">
+                <label class="filter-group-label">Max Price / Night</label>
+                <span class="fw-bold text-coral" id="hotelPriceLabel">₹15,000</span>
+              </div>
+              <input type="range" class="form-range" min="3000" max="15000" step="500" value="15000" id="hotelPriceRange" oninput="updateHotelPriceFilter(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotels Results Grid -->
+        <div class="col-lg-9">
+          <!-- Sorting bar -->
+          <div class="d-flex justify-content-between align-items-center mb-3 bg-white p-3 rounded-3 border">
+            <span class="text-muted small" id="hotelsCountText">Showing luxury stays</span>
+            <div class="d-flex align-items-center gap-2">
+              <small class="text-muted">Sort By:</small>
+              <select class="form-select form-select-sm" style="width: 170px;" onchange="sortHotels(this.value)">
+                <option value="pop">Popularity</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">User Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cards Row -->
+          <div class="row g-4" id="hotelsGridContainer">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let allHotels = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Check URL query for city
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryCity = urlParams.get('city');
+
+      const res = await window.WandarLustAPI.request('/hotels');
+      allHotels = res.data || MOCK_DATA.hotels;
+
+      if (queryCity && document.getElementById('cityFilterSelect')) {
+        document.getElementById('cityFilterSelect').value = queryCity;
+        filterHotels();
+      } else {
+        renderHotels(allHotels);
+      }
+    });
+
+    function renderHotels(hotels) {
+      const container = document.getElementById('hotelsGridContainer');
+      document.getElementById('hotelsCountText').innerText = `Showing ${hotels.length} luxury stays`;
+
+      if (hotels.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5 bg-white rounded-4 border">
+            <i class="fa-solid fa-hotel text-muted fs-1 mb-3"></i>
+            <h5 class="fw-bold">No Hotels Found</h5>
+            <p class="text-muted small">No properties match your current filter settings.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = hotels.map(h => {
+        const isSaved = WishlistManager.isSaved('Hotel', h.id);
+        return `
+          <div class="col-md-6 col-xl-6">
+            <div class="hotel-card">
+              <div class="hotel-img-wrap">
+                <img src="${h.image}" alt="${h.name}" loading="lazy">
+                <div class="hotel-rating-badge">
+                  <i class="fa-solid fa-star"></i> ${h.rating}
+                </div>
+                <button class="package-wishlist-btn ${isSaved ? 'active' : ''}" onclick="WishlistManager.toggle({ type: 'Hotel', id: ${h.id}, name: '${h.name}', image: '${h.image}', price: ${h.price}, rating: ${h.rating}, location: '${h.location}' }, event)">
+                  <i class="${isSaved ? 'fa-solid text-danger' : 'fa-regular'} fa-heart"></i>
+                </button>
+              </div>
+              <div class="hotel-body">
+                <div class="hotel-location">
+                  <i class="fa-solid fa-location-dot text-danger"></i> ${h.location}
+                </div>
+                <h4 class="hotel-name">${h.name}</h4>
+                <div class="hotel-amenities">
+                  ${(h.facilities || []).slice(0, 3).map(f => `<span><i class="fa-solid fa-check text-success"></i> ${f}</span>`).join('')}
+                </div>
+                <div class="hotel-footer">
+                  <div class="hotel-price">
+                    ${formatCurrency(h.price)} <span>/ night</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <a href="hotel-details.html?id=${h.id}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">View Details</a>
+                    <a href="booking.html?type=Hotel&id=${h.id}" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Book Now</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterHotels() {
+      const selectedCity = document.getElementById('cityFilterSelect').value;
+      const maxPrice = parseInt(document.getElementById('hotelPriceRange').value);
+
+      const filtered = allHotels.filter(h => {
+        const matchesCity = (selectedCity === 'ALL') || (h.city && h.city.toLowerCase().includes(selectedCity.toLowerCase()));
+        const matchesPrice = h.price <= maxPrice;
+        return matchesCity && matchesPrice;
+      });
+
+      renderHotels(filtered);
+    }
+
+    function updateHotelPriceFilter(val) {
+      document.getElementById('hotelPriceLabel').innerText = formatCurrency(val);
+      filterHotels();
+    }
+
+    function sortHotels(criteria) {
+      if (criteria === 'price_asc') {
+        allHotels.sort((a, b) => a.price - b.price);
+      } else if (criteria === 'price_desc') {
+        allHotels.sort((a, b) => b.price - a.price);
+      } else if (criteria === 'rating') {
+        allHotels.sort((a, b) => b.rating - a.rating);
+      }
+      filterHotels();
+    }
+
+    function resetHotelFilters() {
+      document.getElementById('cityFilterSelect').value = 'ALL';
+      document.getElementById('hotelPriceRange').value = 15000;
+      document.getElementById('hotelPriceLabel').innerText = '₹15,000';
+      renderHotels(allHotels);
+    }
+  </script>
+</body>
+</html>

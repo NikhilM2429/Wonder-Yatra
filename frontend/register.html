@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Account - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: linear-gradient(135deg, #0c2340 0%, #163864 100%);">
+
+  <!-- Minimal Brand Header -->
+  <header class="py-3">
+    <div class="container text-center">
+      <a class="navbar-brand-logo d-inline-flex" href="index.html">
+        <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+        <div class="brand-text-container text-start">
+          <span class="brand-name text-white">Wondar<span>Yatra</span></span>
+          <span class="brand-tagline text-white-50">Planning for You</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- Register Card Section -->
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Join WandarLust</h2>
+        <p>Create an account to unlock member discounts & trip management.</p>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-muted">FULL NAME *</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light"><i class="fa-regular fa-user text-muted"></i></span>
+            <input type="text" class="form-control" id="regName" placeholder="e.g. Vikram Singh" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-muted">EMAIL ADDRESS *</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light"><i class="fa-regular fa-envelope text-muted"></i></span>
+            <input type="email" class="form-control" id="regEmail" placeholder="e.g. vikram@example.com" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-muted">MOBILE NUMBER (10 DIGITS) *</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light">+91</span>
+            <input type="tel" class="form-control" id="regMobile" placeholder="9876543210" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-muted">PASSWORD *</label>
+            <input type="password" class="form-control" id="regPassword" placeholder="Min. 6 characters" minlength="6" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold text-muted">CONFIRM PASSWORD *</label>
+            <input type="password" class="form-control" id="regConfirmPassword" placeholder="Repeat password" required>
+          </div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="termsCheck" required checked>
+          <label class="form-check-label small text-muted" for="termsCheck">
+            I agree to the <a href="#" class="text-coral">Terms & Conditions</a> and <a href="#" class="text-coral">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold fs-6 shadow-sm mb-3">
+          Create Account & Start Exploring
+        </button>
+      </form>
+
+      <div class="text-center small text-muted">
+        Already registered? <a href="login.html" class="text-coral fw-bold">Sign In here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    async function handleRegisterSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const mobile = document.getElementById('regMobile').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match! Please verify.', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showToast('Password must contain at least 6 characters.', 'error');
+        return;
+      }
+
+      try {
+        const res = await WandarAuth.register({ name, email, mobile, password });
+        showToast('Welcome to WandarLust! Account created successfully.', 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 600);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+  </script>
+</body>
+</html>

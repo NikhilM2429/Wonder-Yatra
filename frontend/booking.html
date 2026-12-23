@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Your Booking - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Stepper Progress Header -->
+  <div class="bg-white border-bottom py-3">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="checkout-stepper mb-0">
+            <div class="checkout-step completed">
+              <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+              <small class="fw-semibold">1. Select Travel</small>
+            </div>
+            <div class="checkout-step active">
+              <div class="step-circle">2</div>
+              <small class="fw-bold text-coral">2. Traveler Info</small>
+            </div>
+            <div class="checkout-step">
+              <div class="step-circle">3</div>
+              <small class="text-muted">3. Payment</small>
+            </div>
+            <div class="checkout-step">
+              <div class="step-circle">4</div>
+              <small class="text-muted">4. Confirmation</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Main Content -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Traveler Information Form -->
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+            <h4 class="fw-bold text-dark mb-1">Lead Passenger & Contact Information</h4>
+            <p class="text-muted small mb-4">Booking confirmation voucher and SMS alerts will be sent to these details.</p>
+
+            <form id="bookingForm">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">FULL NAME (AS PER GOVT ID) *</label>
+                  <input type="text" class="form-control" name="customerName" id="customerName" placeholder="e.g. Aarav Sharma" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">EMAIL ADDRESS *</label>
+                  <input type="email" class="form-control" name="customerEmail" id="customerEmail" placeholder="e.g. aarav@example.com" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">MOBILE NUMBER *</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">+91</span>
+                    <input type="tel" class="form-control" name="customerPhone" id="customerPhone" placeholder="9876543210" pattern="[0-9]{10}" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">TRAVEL DATE *</label>
+                  <input type="date" class="form-control" name="travelDate" id="travelDate" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">NUMBER OF TRAVELLERS / GUESTS *</label>
+                  <select class="form-select" name="numTravellers" id="numTravellers">
+                    <option value="1">1 Person</option>
+                    <option value="2" selected>2 Persons</option>
+                    <option value="3">3 Persons</option>
+                    <option value="4">4 Persons</option>
+                    <option value="5">5 Persons</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold text-muted">RESIDENTIAL ADDRESS / CITY</label>
+                  <input type="text" class="form-control" name="customerAddress" id="customerAddress" placeholder="e.g. South Delhi, Delhi">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small fw-semibold text-muted">SPECIAL REQUESTS / PREFERENCES</label>
+                <textarea class="form-control" name="specialRequests" id="specialRequests" rows="3" placeholder="e.g. High floor room, King bed, vegetarian breakfast meals..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold fs-6 shadow-sm">
+                Continue to Payment <i class="fa-solid fa-arrow-right ms-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Side: Booking Breakdown & Coupon Box -->
+        <div class="col-lg-4">
+          <div class="booking-summary-card mb-4">
+            <!-- Selected item mini summary -->
+            <div id="bookingItemSummary">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Coupon application form -->
+            <div class="p-3 bg-light rounded-3 mb-3 border">
+              <label class="form-label small fw-bold text-dark mb-1"><i class="fa-solid fa-ticket text-coral me-1"></i> Have a Promo Code?</label>
+              <div class="input-group">
+                <input type="text" class="form-control form-control-sm text-uppercase font-monospace" id="couponCodeInput" placeholder="Try WANDAR20">
+                <button class="btn btn-sm btn-dark" type="button" id="applyCouponBtn">Apply</button>
+              </div>
+              <small class="text-muted d-block mt-1">Available: <strong>WANDAR20</strong>, <strong>FIRST500</strong></small>
+            </div>
+
+            <!-- Price Breakdown -->
+            <h6 class="fw-bold text-dark mb-3">Price Breakdown</h6>
+            <div class="price-row">
+              <span class="text-muted">Base Fare (<span id="summaryBasePrice">₹4,999</span>)</span>
+              <span class="fw-semibold text-dark" id="summaryBaseTotal">₹9,998</span>
+            </div>
+            <div class="price-row">
+              <span class="text-muted">Taxes & GST (12%)</span>
+              <span class="fw-semibold text-dark" id="summaryTaxes">₹1,200</span>
+            </div>
+            <div class="price-row">
+              <span class="text-muted">Convenience Fee</span>
+              <span class="fw-semibold text-dark" id="summaryConvenience">₹250</span>
+            </div>
+            <div class="price-row text-success d-none" id="summaryDiscountRow">
+              <span>Coupon Discount</span>
+              <span class="fw-semibold" id="summaryDiscount">- ₹0</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span class="text-coral" id="summaryFinalTotal">₹11,448</span>
+            </div>
+          </div>
+
+          <!-- Trust guarantee -->
+          <div class="p-3 bg-white rounded-4 border shadow-sm text-center">
+            <div class="d-flex align-items-center justify-content-center gap-3 text-muted small">
+              <div><i class="fa-solid fa-lock text-success fs-5 mb-1 d-block"></i> Secure SSL</div>
+              <div><i class="fa-solid fa-bolt text-warning fs-5 mb-1 d-block"></i> Instant Booking</div>
+              <div><i class="fa-solid fa-clock-rotate-left text-primary fs-5 mb-1 d-block"></i> 24/7 Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

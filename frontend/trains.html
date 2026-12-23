@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trains Booking - WandarLust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="main-header">
+    <nav class="navbar navbar-expand-xl navbar-light py-2">
+      <div class="container-fluid px-lg-4">
+        <a class="navbar-brand-logo" href="index.html">
+          <div class="brand-icon-wrapper"><i class="fa-solid fa-plane-departure"></i></div>
+          <div class="brand-text-container">
+            <span class="brand-name">Wondar<span>Yatra</span></span>
+            <span class="brand-tagline">Planning for You</span>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="flights.html"><i class="fa-solid fa-plane"></i> Flights</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html"><i class="fa-solid fa-hotel"></i> Hotels</a></li>
+            <li class="nav-item"><a class="nav-link" href="packages.html"><i class="fa-solid fa-umbrella-beach"></i> Holidays</a></li>
+            <li class="nav-item"><a class="nav-link active" href="trains.html"><i class="fa-solid fa-train"></i> Trains</a></li>
+            <li class="nav-item"><a class="nav-link" href="buses.html"><i class="fa-solid fa-bus"></i> Buses</a></li>
+            <li class="nav-item"><a class="nav-link" href="cabs.html"><i class="fa-solid fa-taxi"></i> Cabs</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-trips.html"><i class="fa-solid fa-suitcase-rolling"></i> My Trips</a></li>
+            <li class="nav-item"><a class="nav-link" href="wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+          </ul>
+
+          <div id="navbarAuthArea"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Listing Hero -->
+  <section class="listing-hero">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark mb-2 px-3 py-1 text-uppercase fw-bold">IRCTC Authorized Partner</span>
+          <h2 class="fw-bold mb-1">Book Train Tickets with Confirmed Availability</h2>
+          <p class="mb-0 text-white-50">Vande Bharat, Rajdhani, Shatabdi, and Express trains across all Indian Railways routes.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <span class="badge bg-success-subtle text-success px-3 py-2"><i class="fa-solid fa-bolt me-1"></i> Instant PNR & Zero Payment Gateway Fee</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-4">
+    <div class="container">
+      <!-- Search criteria pill -->
+      <div class="bg-white p-3 rounded-4 border shadow-sm mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="text-muted small">Route:</span>
+          <strong class="fs-6 text-dark ms-1">New Delhi (NDLS) ➔ Mumbai Central (MMCT)</strong>
+          <span class="badge bg-light text-muted border ms-2">Tomorrow | General Quota</span>
+        </div>
+        <div>
+          <span class="text-muted small">Live Status:</span>
+          <span class="badge bg-success ms-1"><i class="fa-solid fa-signal me-1"></i> Systems Online</span>
+        </div>
+      </div>
+
+      <!-- Train list -->
+      <div class="row g-3" id="trainsListContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container text-center">
+      <div class="brand-name mb-2">Wandar<span>Yatra</span></div>
+      <p class="text-muted small mb-0">Planning for You, Memories for Life. &copy; 2026 WandarLust.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const res = await window.WandarLustAPI.request('/trains');
+      const trains = res.data || MOCK_DATA.trains;
+      renderTrains(trains);
+    });
+
+    function renderTrains(trains) {
+      const container = document.getElementById('trainsListContainer');
+      container.innerHTML = trains.map(t => `
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-2">
+            <div class="card-body p-4">
+              <div class="row align-items-center g-3">
+                <div class="col-lg-4">
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge bg-primary-subtle text-primary fw-bold">#${t.trainNo}</span>
+                    <span class="badge bg-light text-muted border">Runs Daily</span>
+                  </div>
+                  <h5 class="fw-bold text-dark mb-0">${t.name}</h5>
+                </div>
+
+                <div class="col-lg-5">
+                  <div class="flight-route-timeline">
+                    <div class="time-box">
+                      <strong>${t.depTime}</strong>
+                      <small class="text-muted">${t.from}</small>
+                    </div>
+                    <div class="duration-line">
+                      <span class="duration-text">${t.duration}</span>
+                    </div>
+                    <div class="time-box">
+                      <strong>${t.arrTime}</strong>
+                      <small class="text-muted">${t.to}</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-lg-end">
+                  <small class="text-muted d-block mb-1">Starting from</small>
+                  <span class="fs-4 fw-extrabold text-coral">${formatCurrency(t.classes[0]?.price || 1165)}</span>
+                </div>
+              </div>
+
+              <!-- Available Class options -->
+              <div class="border-top pt-3 mt-3">
+                <small class="text-muted d-block mb-2 fw-semibold">SELECT TRAVEL CLASS & AVAILABILITY:</small>
+                <div class="d-flex flex-wrap gap-3">
+                  ${t.classes.map(c => `
+                    <div class="p-3 border rounded-3 bg-light d-flex flex-column" style="min-width: 140px;">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold text-primary">${c.type}</span>
+                        <span class="fw-bold text-dark">${formatCurrency(c.price)}</span>
+                      </div>
+                      <span class="badge bg-success-subtle text-success small mb-2">${c.seats}</span>
+                      <a href="booking.html?type=Train&id=${t.id}&class=${c.type}&price=${c.price}" class="btn btn-sm btn-outline-primary rounded-pill">
+                        Book ${c.type}
+                      </a>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
